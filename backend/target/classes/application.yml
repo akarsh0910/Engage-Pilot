@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: engagepilot
+  datasource:
+    url: jdbc:postgresql://localhost:5432/engagepilot_dev
+    username: postgres
+    password: password # <-- UPDATE THIS TO YOUR LOCAL POSTGRES PASSWORD
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+server:
+  port: 8080
