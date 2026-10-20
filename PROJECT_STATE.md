@@ -29,6 +29,23 @@ EngagePilot
 - Keyword-based comment automation service with event idempotency check.
 - Authenticated, workspace-owner-scoped workflow REST endpoints.
 
+### Milestone 5: Frontend Dashboard
+- Configured native `apiClient` utility with base URL routing, automatic JWT Bearer token injection, and 401 unauthorized handling.
+- Implemented global `AuthContext` with React state persistence for `token`, `userId`, and `workspaceId` across browser sessions.
+- Built responsive authentication UI pages for `/login` and `/register` with input validation, error alerts, and redirect triggers.
+- Implemented protected `/dashboard` layout shell with client-side authentication guards and session logout.
+- Built initial creator dashboard view displaying active user ID, provisioned workspace context, and workflow management sections.
+
+### Milestone 6: AI Campaign Copilot
+- Integrated Google Gemini Flash API via Spring Boot `RestTemplate` for prompt-to-workflow compilation.
+- Implemented `CopilotService` with strict system instructions and structured JSON output enforcement (`triggerKeyword`, `responseMessage`, and `publicReplyVariations`).
+- Configured REST controller at `/api/copilot/generate` with security allowlist permissions for campaign generation.
+- Built interactive frontend Copilot interface at `/dashboard/copilot` for real-time prompt generation, parameter review, and anti-spam variation inspection.
+
 ## Up Next
 
-### Milestone 5: Frontend Dashboard
+### Milestone 7: Security & Beta Hardening
+- Implement rate limiting on public webhook and auth endpoints to defend against abuse and brute-force attacks.
+- Securely encrypt sensitive third-party tokens (e.g., Meta access tokens) at rest in PostgreSQL.
+- Add execution audit logging to track automated workflow triggers and reply delivery.
+- Set up automated health check and error alerting mechanisms for platform stability.
