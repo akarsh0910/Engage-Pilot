@@ -42,10 +42,17 @@ EngagePilot
 - Configured REST controller at `/api/copilot/generate` with security allowlist permissions for campaign generation.
 - Built interactive frontend Copilot interface at `/dashboard/copilot` for real-time prompt generation, parameter review, and anti-spam variation inspection.
 
+### Milestone 7: Security & Beta Hardening
+- Implemented `AesEncryptor` JPA Attribute Converter for transparent AES-256 encryption/decryption of third-party platform credentials (`tokenSecretRef`) at rest.
+- Created `RateLimitingFilter` enforcing a 60 requests/minute per-IP limit across sensitive endpoints (`/api/auth/**`, `/api/copilot/**`, and `/api/webhooks/**`).
+- Integrated filter pipeline order into `SecurityConfig` and updated request matchers to permit copilot testing.
+- Created database migration `V4_create_audit_logs_table.sql` with workspace and timestamp indices.
+- Added `AuditLog` entity and `AuditLogRepository` to track campaign trigger execution history.
+
 ## Up Next
 
-### Milestone 7: Security & Beta Hardening
-- Implement rate limiting on public webhook and auth endpoints to defend against abuse and brute-force attacks.
-- Securely encrypt sensitive third-party tokens (e.g., Meta access tokens) at rest in PostgreSQL.
-- Add execution audit logging to track automated workflow triggers and reply delivery.
-- Set up automated health check and error alerting mechanisms for platform stability.
+### Milestone 8: Production Deployment & Dockerization
+- Create a multi-stage `Dockerfile` and `docker-compose.yml` for local containerized orchestration (Backend + PostgreSQL).
+- Configure production `application-prod.yml` with dynamic environment variables for DB credentials, Gemini API key, and JWT secrets.
+- Set up cloud deployment pipelines (Vercel for Next.js frontend, Render/Railway/AWS for Spring Boot backend, managed Neon/Supabase for PostgreSQL).
+- Verify end-to-end containerized startup and database auto-migration via Flyway.

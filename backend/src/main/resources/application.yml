@@ -25,3 +25,7 @@ gemini:
     key: ${GEMINI_API_KEY:your_default_key_here}
     url: https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent
   
+  app:
+  security:
+    # 32-character key for AES-256
+    encryption-key: ${APP_ENCRYPTION_KEY:MyEngagePilotSecretEncryptionKey}

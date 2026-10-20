@@ -3,7 +3,10 @@ package com.engagepilot.integrations;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
+import com.engagepilot.integrations.security.AesEncryptor;
+
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
@@ -32,7 +35,8 @@ public class SocialAccount {
     @Column(nullable = false)
     private String status;
 
-    @Column(name = "token_secret_ref")
+    @Convert(converter = AesEncryptor.class)
+    @Column(name = "token_secret_ref", columnDefinition = "TEXT")
     private String tokenSecretRef;
 
     @Column(name = "connected_at", nullable = false)
@@ -98,12 +102,24 @@ public class SocialAccount {
         return displayName;
     }
 
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName;
+    }
+
     public String getStatus() {
         return status;
     }
 
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
     public String getTokenSecretRef() {
         return tokenSecretRef;
+    }
+
+    public void setTokenSecretRef(String tokenSecretRef) {
+        this.tokenSecretRef = tokenSecretRef;
     }
 
     public OffsetDateTime getConnectedAt() {
